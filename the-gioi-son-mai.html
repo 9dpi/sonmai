@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacquer - Thế giới sơn mài</title>
+  <style>
+    :root {
+      --nen: #1B1713;
+      --nen-2: #241D18;
+      --nen-3: #2E241D;
+      --do-nhan: #BE454B;
+      --canh-gian: #6E2A1E;
+      --vang: #C9A227;
+      --vang-nhat: #E7C284;
+      --chu: #EDE6D6;
+      --chu-phu: rgba(237, 230, 214, 0.74);
+      --vien: rgba(201, 162, 39, 0.24);
+      --vien-nhe: rgba(237, 230, 214, 0.12);
+      --radius: 10px;
+      --maxw: 1220px;
+      --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--nen);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(135, 61, 73, 0.24), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(225, 141, 86, 0.10), transparent 60%);
+      color: var(--chu);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--vang-nhat); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(237, 230, 214, 0.08);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(27, 23, 19, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--vien-nhe);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font);
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      color: var(--chu);
+      font-weight: 700;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--do-nhan);
+      border: 2px solid var(--vang);
+      box-shadow: 0 0 0 1px rgba(231, 194, 132, 0.35), 0 0 8px rgba(201, 162, 39, 0.28);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.94rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--chu-phu); }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--vang-nhat); text-decoration: none; }
+    .nav-links a.active { font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--vien-nhe);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vang-nhat);
+      border: 1px solid var(--vien);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.16;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      color: var(--chu-phu);
+      font-size: 1.02rem;
+      max-width: 68ch;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: var(--nen-2);
+      border: 1px solid var(--vien-nhe);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--vang-nhat);
+    }
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--chu-phu);
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--vien-nhe);
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    .section-desc {
+      margin: 0 0 20px;
+      color: var(--chu-phu);
+      font-size: 0.95rem;
+      max-width: 72ch;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: var(--nen-2);
+      color: var(--chu-phu);
+      border: 1px solid var(--vien-nhe);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .chip.active {
+      background: var(--canh-gian);
+      border-color: var(--vang);
+      color: var(--chu);
+      font-weight: 600;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input, .select-input {
+      background: var(--nen-2);
+      color: var(--chu);
+      border: 1px solid var(--vien-nhe);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-family: var(--font);
+    }
+    .search-input { min-width: 260px; flex: 1; max-width: 420px; }
+    .search-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--vang);
+    }
+    .count-note {
+      font-size: 0.86rem;
+      color: var(--chu-phu);
+      margin-left: auto;
+    }
+
+    /* Artwork Grid */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .art-card {
+      background: var(--nen-2);
+      border: 1px solid var(--vien-nhe);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      font-family: var(--font);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .art-card:hover {
+      border-color: var(--vang-nhat);
+      transform: translateY(-2px);
+    }
+    .art-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #14100D;
+      overflow: hidden;
+      position: relative;
+    }
+    .art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .region-pill {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      background: rgba(27, 23, 19, 0.84);
+      color: var(--vang-nhat);
+      border: 1px solid var(--vien);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .art-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .art-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--chu);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .art-meta {
+      font-size: 0.8rem;
+      color: var(--chu-phu);
+    }
+    .art-source {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.74rem;
+      color: rgba(237, 230, 214, 0.58);
+      border-top: 1px solid var(--vien-nhe);
+    }
+
+    .load-more {
+      text-align: center;
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .btn-primary {
+      background: var(--do-nhan);
+      color: var(--chu);
+      border-color: rgba(237, 230, 214, 0.16);
+    }
+    .btn-secondary {
+      background: rgba(237, 230, 214, 0.05);
+      color: var(--chu);
+      border-color: var(--vien);
+    }
+    .btn:hover { text-decoration: none; opacity: 0.94; }
+
+    /* Traditions cards */
+    .trad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .trad-card {
+      background: var(--nen-2);
+      border: 1px solid var(--vien-nhe);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .trad-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--vang-nhat);
+    }
+    .trad-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--chu-phu);
+    }
+
+    /* Update info box */
+    .info-box {
+      background: rgba(110, 42, 30, 0.2);
+      border: 1px solid var(--vien);
+      border-left: 4px solid var(--vang);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: var(--chu-phu);
+    }
+    .info-box strong { color: var(--chu); }
+
+    footer {
+      padding: 28px 0 36px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--chu-phu);
+      letter-spacing: 0.04em;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 9, 7, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-box {
+      max-width: 980px;
+      width: 100%;
+      background: var(--nen-2);
+      border: 1px solid var(--vien);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+      max-height: 90vh;
+    }
+    .lb-img-wrap {
+      background: #100C0A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      max-height: 88vh;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .lb-info h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+    .lb-kv { font-size: 0.86rem; color: var(--chu-phu); }
+    .lb-kv strong { color: var(--chu); }
+    .lb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      background: rgba(27, 23, 19, 0.85);
+      color: var(--chu);
+      border: 1px solid var(--vien);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .lb-box { grid-template-columns: 1fr; max-height: 92vh; }
+      .lb-img-wrap { max-height: 50vh; }
+      .lb-img-wrap img { max-height: 50vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Lacquer</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html#bang-mau">Bảng màu</a>
+        <a href="index.html#thu-vien-anh">Thư viện chất liệu mẫu</a>
+        <a href="chat-lieu-quy-trinh.html">Chất liệu &amp; Quy trình</a>
+        <a class="active" href="the-gioi-son-mai.html">Thế giới sơn mài</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Cập nhật tự động hàng tuần</span>
+        <h1>Thế giới sơn mài</h1>
+        <p>
+          Tổng hợp tự động các tác phẩm, hiện vật và sản phẩm sơn mài từ nguồn mở chính thức của
+          <strong>Cleveland Museum of Art (CC0)</strong> và <strong>Victoria and Albert Museum (V&amp;A)</strong>
+          trải rộng từ Việt Nam, Nhật Bản, Trung Quốc, Hàn Quốc, Đông Nam Á đến Châu Âu.
+        </p>
+        <div class="stats-row" id="stats-row"></div>
+      </div>
+    </section>
+
+    <section id="bo-suu-tap">
+      <div class="container">
+        <h2>Bộ sưu tập sơn mài quốc tế</h2>
+        <p class="section-desc">
+          Bấm vào từng tác phẩm để phóng to, xem chi tiết kỹ thuật và mở hồ sơ gốc tại bảo tàng. (Cần kết nối Internet để hiển thị ảnh trực tiếp từ máy chủ bảo tàng.)
+        </p>
+
+        <div class="controls">
+          <div class="filter-row" id="region-chips" role="tablist" aria-label="Lọc theo khu vực"></div>
+          <div class="search-bar">
+            <input class="search-input" id="search-input" type="search" placeholder="Tìm theo tên, nghệ nhân, chất liệu, niên đại...">
+            <select class="select-input" id="source-select" aria-label="Lọc theo bảo tàng">
+              <option value="all">Tất cả bảo tàng</option>
+            </select>
+            <span class="count-note" id="count-note"></span>
+          </div>
+        </div>
+
+        <div class="art-grid" id="art-grid"></div>
+        <div class="load-more" id="load-more"></div>
+      </div>
+    </section>
+
+    <section id="truong-phai">
+      <div class="container">
+        <h2>Các dòng sơn mài tiêu biểu trên thế giới</h2>
+        <p class="section-desc">Tóm lược nhanh để đối chiếu khi xem hiện vật từ nhiều nền văn hóa khác nhau.</p>
+        <div class="trad-grid">
+          <div class="trad-card">
+            <h3>Việt Nam - Sơn mài</h3>
+            <p>Dùng nhựa sơn ta (<em>Toxicodendron succedaneum</em>), kỹ thuật ủ ẩm và mài nước lộ lớp kết hợp vỏ trứng, vàng/bạc quỳ, xà cừ.</p>
+          </div>
+          <div class="trad-card">
+            <h3>Nhật Bản - Urushi &amp; Maki-e</h3>
+            <p>Nổi bật với kỹ thuật rắc bụi vàng/bạc <em>maki-e</em>, hộp <em>inrō</em>, bình phong và nghệ thuật hàn gắn gốm bằng vàng <em>kintsugi</em>.</p>
+          </div>
+          <div class="trad-card">
+            <h3>Trung Quốc - Điêu tất &amp; Coromandel</h3>
+            <p>Nổi tiếng với sơn khắc nổi nhiều lớp (<em>carved lacquer</em>, thường đỏ chu sa) và bình phong khắc màu Coromandel.</p>
+          </div>
+          <div class="trad-card">
+            <h3>Hàn Quốc - Ottchil &amp; Najeonchilgi</h3>
+            <p>Đặc trưng với kỹ thuật khảm xà cừ tinh mảnh trên nền sơn đen bóng (<em>najeonchilgi</em>) trên hộp và đồ nội thất triều Joseon.</p>
+          </div>
+          <div class="trad-card">
+            <h3>Myanmar &amp; Đông Nam Á - Yun</h3>
+            <p>Cốt tre đan dẻo linh hoạt (vùng Bagan), phủ nhiều lớp nhựa sơn và khắc nét màu tạo đồ dùng, bát đĩa và đồ nghi lễ.</p>
+          </div>
+          <div class="trad-card">
+            <h3>Châu Âu - Chinoiserie / Japanning</h3>
+            <p>Từ thế kỷ 17 - 18, châu Âu phát triển kỹ nghệ sơn giả phương Đông và véc-ni kiểu Pháp (<em>vernis Martin</em>) trên tủ và nội thất cung đình.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cap-nhat">
+      <div class="container">
+        <div class="info-box">
+          <strong>Cơ chế cập nhật hàng tuần:</strong>
+          Tác vụ tự động chạy kịch bản <code>python scripts/update_world_lacquer.py</code> mỗi tuần để truy vấn thêm hiện vật mới từ
+          API mở của <em>Cleveland Museum of Art</em> và <em>V&amp;A Museum</em>, loại trùng theo mã hiện vật rồi cập nhật
+          <code>world-lacquer-data.js</code> và <code>data/world-lacquer.json</code>. Sau khi cập nhật, chỉ cần tải lại trang này (<code>F5</code>).
+          Bạn cũng có thể chạy thủ công lệnh trên bất kỳ lúc nào.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Lacquer 2026</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chi tiết tác phẩm">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Đóng">&times;</button>
+    <div class="lb-box">
+      <div class="lb-img-wrap"><img id="lb-img" src="" alt=""></div>
+      <div class="lb-info">
+        <h3 id="lb-title"></h3>
+        <div class="lb-kv" id="lb-region"></div>
+        <div class="lb-kv" id="lb-artist"></div>
+        <div class="lb-kv" id="lb-date"></div>
+        <div class="lb-kv" id="lb-medium"></div>
+        <div class="lb-kv" id="lb-source"></div>
+        <div class="lb-kv" id="lb-license"></div>
+        <div class="lb-actions">
+          <button class="btn btn-secondary" id="lb-prev" type="button">&larr; Trước</button>
+          <button class="btn btn-secondary" id="lb-next" type="button">Tiếp &rarr;</button>
+          <a class="btn btn-primary" id="lb-link" href="#" target="_blank" rel="noopener">Mở tại bảo tàng &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="world-lacquer-data.js"></script>
+  <script>
+    const DATA = window.WORLD_LACQUER_DATA || {
+      updatedAt: "Chưa có dữ liệu",
+      week: "-",
+      total: 0,
+      newThisRun: 0,
+      regionCounts: {},
+      sourceCounts: {},
+      items: []
+    };
+
+    const REGION_ORDER = ["Việt Nam", "Nhật Bản", "Trung Quốc", "Hàn Quốc", "Đông Nam Á", "Châu Âu & khác"];
+    let selectedRegion = "all";
+    let selectedSource = "all";
+    let searchQuery = "";
+    let visibleLimit = 24;
+    let filtered = [];
+    let activeIdx = 0;
+
+    // Hero stats
+    document.getElementById("stats-row").innerHTML = `
+      <div class="stat"><strong>${DATA.total}</strong><span>Tác phẩm &amp; hiện vật</span></div>
+      <div class="stat"><strong>${Object.keys(DATA.regionCounts || {}).length}</strong><span>Khu vực</span></div>
+      <div class="stat"><strong>${Object.keys(DATA.sourceCounts || {}).length}</strong><span>Bảo tàng nguồn mở</span></div>
+      <div class="stat"><strong>${DATA.updatedAt}</strong><span>Cập nhật (${DATA.week || "-"})</span></div>
+    `;
+
+    // Region chips
+    const regionChips = document.getElementById("region-chips");
+    const chipDefs = [["all", `Tất cả (${DATA.total})`]];
+    REGION_ORDER.forEach(r => {
+      const c = (DATA.regionCounts || {})[r] || 0;
+      if (c > 0) chipDefs.push([r, `${r} (${c})`]);
+    });
+    regionChips.innerHTML = chipDefs.map(([k, label]) =>
+      `<button class="chip ${k === "all" ? "active" : ""}" type="button" data-region="${k}">${label}</button>`
+    ).join("");
+    regionChips.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-region]");
+      if (!btn) return;
+      regionChips.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      selectedRegion = btn.dataset.region;
+      visibleLimit = 24;
+      render();
+    });
+
+    // Source dropdown
+    const sourceSelect = document.getElementById("source-select");
+    Object.entries(DATA.sourceCounts || {}).forEach(([src, cnt]) => {
+      const opt = document.createElement("option");
+      opt.value = src;
+      opt.textContent = `${src} (${cnt})`;
+      sourceSelect.appendChild(opt);
+    });
+    sourceSelect.addEventListener("change", () => {
+      selectedSource = sourceSelect.value;
+      visibleLimit = 24;
+      render();
+    });
+
+    const searchInput = document.getElementById("search-input");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      visibleLimit = 24;
+      render();
+    });
+
+    const artGrid = document.getElementById("art-grid");
+    const loadMore = document.getElementById("load-more");
+    const countNote = document.getElementById("count-note");
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+      filtered = (DATA.items || []).filter(it => {
+        if (selectedRegion !== "all" && it.region !== selectedRegion) return false;
+        if (selectedSource !== "all" && it.source !== selectedSource) return false;
+        if (q) {
+          const hay = `${it.title} ${it.artist} ${it.date} ${it.culture} ${it.medium} ${it.region} ${it.source}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      countNote.textContent = `Hiển thị ${Math.min(visibleLimit, filtered.length)} / ${filtered.length} hiện vật`;
+
+      const slice = filtered.slice(0, visibleLimit);
+      if (!slice.length) {
+        artGrid.innerHTML = `<p style="color:var(--chu-phu);grid-column:1/-1;">Chưa có tác phẩm phù hợp. Hãy đổi bộ lọc hoặc chạy <code>python scripts/update_world_lacquer.py</code>.</p>`;
+        loadMore.innerHTML = "";
+        return;
+      }
+
+      artGrid.innerHTML = slice.map((it, idx) => `
+        <button class="art-card" type="button" data-idx="${idx}">
+          <div class="art-thumb">
+            <img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy">
+            <span class="region-pill">${esc(it.region)}</span>
+          </div>
+          <div class="art-body">
+            <div class="art-title">${esc(it.title)}</div>
+            <div class="art-meta">${esc(it.date)} &middot; ${esc(it.culture)}</div>
+            <div class="art-source">${esc(it.source)}</div>
+          </div>
+        </button>
+      `).join("");
+
+      const rem = filtered.length - slice.length;
+      if (rem > 0) {
+        loadMore.innerHTML = `
+          <button class="btn btn-secondary" type="button" id="btn-more">Xem thêm (${rem})</button>
+          <button class="btn btn-secondary" type="button" id="btn-all">Hiện tất cả (${filtered.length})</button>
+        `;
+        document.getElementById("btn-more").onclick = () => { visibleLimit += 24; render(); };
+        document.getElementById("btn-all").onclick = () => { visibleLimit = filtered.length; render(); };
+      } else {
+        loadMore.innerHTML = "";
+      }
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    function openLB(idx) {
+      if (!filtered.length) return;
+      activeIdx = (idx + filtered.length) % filtered.length;
+      const it = filtered[activeIdx];
+      document.getElementById("lb-img").src = it.image;
+      document.getElementById("lb-img").alt = it.title;
+      document.getElementById("lb-title").textContent = it.title;
+      document.getElementById("lb-region").innerHTML = `<strong>Khu vực:</strong> ${esc(it.region)} (${esc(it.culture)})`;
+      document.getElementById("lb-artist").innerHTML = `<strong>Nghệ nhân / Xưởng:</strong> ${esc(it.artist)}`;
+      document.getElementById("lb-date").innerHTML = `<strong>Niên đại:</strong> ${esc(it.date)}`;
+      document.getElementById("lb-medium").innerHTML = `<strong>Chất liệu / Kỹ thuật:</strong> ${esc(it.medium)}`;
+      document.getElementById("lb-source").innerHTML = `<strong>Bảo tàng:</strong> ${esc(it.source)}`;
+      document.getElementById("lb-license").innerHTML = `<strong>Bản quyền ảnh:</strong> ${esc(it.license)}`;
+      document.getElementById("lb-link").href = it.url;
+      lightbox.classList.add("open");
+    }
+    function closeLB() { lightbox.classList.remove("open"); }
+
+    artGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".art-card");
+      if (card) openLB(Number(card.dataset.idx));
+    });
+    document.getElementById("lb-close").onclick = closeLB;
+    document.getElementById("lb-prev").onclick = () => openLB(activeIdx - 1);
+    document.getElementById("lb-next").onclick = () => openLB(activeIdx + 1);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLB();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLB();
+      if (e.key === "ArrowLeft") openLB(activeIdx - 1);
+      if (e.key === "ArrowRight") openLB(activeIdx + 1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

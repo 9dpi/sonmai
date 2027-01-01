@@ -21,25 +21,54 @@ def flat_hex(obj):
     elif isinstance(obj, list):
         for v in obj: out += flat_hex(v)
     return out
+def strip_code(text):
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    text = re.sub(r"`[^`\n]+`", "", text)
+    return text
+
+def clean_ref(ref):
+    ref = ref.strip().split()[0].strip("<>")
+    ref = ref.split("#", 1)[0].split("?", 1)[0]
+    return ref
+
 for dirpath, dirs, files in os.walk(root):
     if "research" in dirpath or ".git" in dirpath: continue
     for f in files:
         if not f.endswith(".md"): continue
         p = os.path.join(dirpath, f); t = open(p, encoding="utf-8").read()
         if "\u2014" in t or "\u2013" in t: errors.append(f"dash character in {os.path.relpath(p, root)}")
-        for m in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", t):
-            if not m.startswith("http") and not os.path.exists(os.path.normpath(os.path.join(dirpath, m))):
-                errors.append(f"missing image {m} referenced in {f}")
-        for m in re.findall(r"\]\((?!http|#)([^)]+\.(?:md|html|json|css))\)", t):
+        scan = strip_code(t)
+        rel_p = os.path.relpath(p, root)
+        for raw in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", scan):
+            m = clean_ref(raw)
+            if not m or m.startswith(("http://", "https://", "data:")): continue
             if not os.path.exists(os.path.normpath(os.path.join(dirpath, m))):
-                errors.append(f"missing link target {m} in {f}")
+                errors.append(f"missing image {m} referenced in {rel_p}")
+        for raw in re.findall(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', scan, flags=re.I):
+            m = clean_ref(raw)
+            if not m or m.startswith(("http://", "https://", "data:")): continue
+            if not os.path.exists(os.path.normpath(os.path.join(dirpath, m))):
+                errors.append(f"missing img src {m} referenced in {rel_p}")
+        for raw in re.findall(r"\]\((?!http|#)([^)]+\.(?:md|html|json|css))\)", scan):
+            m = clean_ref(raw)
+            if not os.path.exists(os.path.normpath(os.path.join(dirpath, m))):
+                errors.append(f"missing link target {m} in {rel_p}")
 tj = json.load(open(os.path.join(root, "tokens/tokens.json")))
 key = "brand" if "brand" in tj else "group"
 css_map = dict(re.findall(r"--([\w-]+):\s*(#[0-9A-Fa-f]{6});", open(os.path.join(root, "tokens/tokens.css")).read()))
 for slug, colors in tj[key].items():
     p = os.path.join(root, sub, f"{slug}.md")
-    if not os.path.exists(p): errors.append(f"missing {sub}/{slug}.md"); continue
-    t = open(p, encoding="utf-8").read()
+    folder = os.path.join(root, sub, slug)
+    if os.path.exists(p):
+        t = open(p, encoding="utf-8").read()
+    elif os.path.isdir(folder) and os.path.exists(os.path.join(folder, "_index.md")):
+        parts = []
+        for fn in sorted(os.listdir(folder)):
+            if fn.endswith(".md"):
+                parts.append(open(os.path.join(folder, fn), encoding="utf-8").read())
+        t = "\n".join(parts)
+    else:
+        errors.append(f"missing {sub}/{slug}.md (or {sub}/{slug}/_index.md)"); continue
     table_hex = set(h.upper() for h in re.findall(r"`(#[0-9A-Fa-f]{6})`", "\n".join(l for l in t.split("\n") if l.strip().startswith("|"))))
     tok_hex = set(h.upper() for h in flat_hex(colors))
     if table_hex != tok_hex: errors.append(f"{slug}: table hexes != token hexes ({sorted(table_hex ^ tok_hex)})")

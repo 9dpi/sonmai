@@ -21,7 +21,7 @@
       "files": {
         "tokens_json": "tokens/groups/son-mai.json",
         "tokens_css": "tokens/groups/son-mai.css",
-        "guide": "groups/son-mai.md",
+        "guide": "groups/son-mai/_index.md",
         "palette_card": "assets/palettes/son-mai.png"
       }
     },

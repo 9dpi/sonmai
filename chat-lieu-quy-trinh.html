@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacquer - Chất liệu, Quy trình &amp; Sản phẩm hoàn thiện</title>
+  <style>
+    :root {
+      --nen: #1B1713;
+      --nen-2: #241D18;
+      --nen-3: #2E241D;
+      --do-son: #A62B24;
+      --do-nhan: #BE454B;
+      --canh-gian: #6E2A1E;
+      --vang: #C9A227;
+      --vang-nhat: #E7C284;
+      --chu: #EDE6D6;
+      --chu-phu: rgba(237, 230, 214, 0.74);
+      --vien: rgba(201, 162, 39, 0.24);
+      --vien-nhe: rgba(237, 230, 214, 0.12);
+      --radius: 10px;
+      --maxw: 1220px;
+      --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--nen);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(135, 61, 73, 0.24), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 8%, rgba(225, 141, 86, 0.10), transparent 60%);
+      color: var(--chu);
+      font-family: var(--font);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--vang-nhat); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(27, 23, 19, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--vien-nhe);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font);
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      color: var(--chu);
+      font-weight: 700;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--do-nhan);
+      border: 2px solid var(--vang);
+      box-shadow: 0 0 0 1px rgba(231, 194, 132, 0.35), 0 0 8px rgba(201, 162, 39, 0.28);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.94rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--chu-phu); }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--vang-nhat); text-decoration: none; }
+    .nav-links a.active { font-weight: 600; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--vien-nhe);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vang-nhat);
+      border: 1px solid var(--vien);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font);
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      line-height: 1.16;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      color: var(--chu-phu);
+      font-size: 1.02rem;
+      max-width: 58ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: var(--do-nhan);
+      color: var(--chu);
+      border-color: rgba(237, 230, 214, 0.16);
+    }
+    .btn-secondary {
+      background: rgba(237, 230, 214, 0.05);
+      color: var(--chu);
+      border-color: var(--vien);
+    }
+    .hero-panel {
+      background: var(--nen-2);
+      border: 1px solid var(--vien);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .hero-panel img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 12px;
+      border: 1px solid var(--vien-nhe);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .stat {
+      background: rgba(27, 23, 19, 0.65);
+      border: 1px solid var(--vien-nhe);
+      border-radius: 8px;
+      padding: 9px 6px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.18rem;
+      color: var(--vang-nhat);
+    }
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--chu-phu);
+    }
+
+    /* Sections */
+    section {
+      padding: 50px 0;
+      border-bottom: 1px solid var(--vien-nhe);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-family: var(--font);
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    h3 {
+      font-family: var(--font);
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .section-desc {
+      margin: 0;
+      color: var(--chu-phu);
+      font-size: 0.96rem;
+      max-width: 72ch;
+    }
+
+    /* Filter chips */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .chip {
+      background: var(--nen-2);
+      color: var(--chu-phu);
+      border: 1px solid var(--vien-nhe);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .chip.active {
+      background: var(--canh-gian);
+      border-color: var(--vang);
+      color: var(--chu);
+      font-weight: 600;
+    }
+
+    /* Material cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--nen-2);
+      border: 1px solid var(--vien-nhe);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--vien);
+      transform: translateY(-2px);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--vang-nhat);
+      background: rgba(201, 162, 39, 0.14);
+      border: 1px solid var(--vien);
+      white-space: nowrap;
+    }
+    .mat-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--chu-phu);
+    }
+    .card .note {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--vien-nhe);
+      font-size: 0.8rem;
+      color: rgba(237, 230, 214, 0.62);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 26px;
+      border: 1px solid var(--vien-nhe);
+      border-radius: var(--radius);
+      background: var(--nen-2);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--vien-nhe);
+      vertical-align: top;
+    }
+    th {
+      color: var(--vang-nhat);
+      background: rgba(27, 23, 19, 0.55);
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--chu-phu); }
+    td strong { color: var(--chu); }
+
+    /* Process timeline */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--nen-2);
+      border: 1px solid var(--vien-nhe);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--canh-gian);
+      border: 2px solid var(--vang);
+      color: var(--chu);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-top h3 { margin: 0; font-size: 1.06rem; }
+    .step-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--chu-phu);
+    }
+    .step-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--chu-phu);
+    }
+    .step-card li { margin-bottom: 4px; }
+
+    /* Callout */
+    .callout {
+      margin-top: 22px;
+      background: rgba(110, 42, 30, 0.22);
+      border: 1px solid var(--vien);
+      border-left: 4px solid var(--vang);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      color: var(--chu);
+    }
+    .callout strong { color: var(--vang-nhat); }
+    .callout p { margin: 6px 0 0; color: var(--chu-phu); font-size: 0.9rem; }
+
+    /* Sample strip */
+    .sample-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .sample-fig {
+      margin: 0;
+      background: var(--nen-2);
+      border: 1px solid var(--vien-nhe);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .sample-fig img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .sample-fig figcaption {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--chu-phu);
+    }
+
+    /* Village cards */
+    .village-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    /* Sources */
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--chu-phu);
+      font-size: 0.92rem;
+    }
+    .source-list li { margin-bottom: 10px; }
+    .source-list strong { color: var(--chu); }
+
+    footer {
+      padding: 28px 0 36px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--chu-phu);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Lacquer</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html#bang-mau">Bảng màu</a>
+        <a href="index.html#thu-vien-anh">Thư viện chất liệu mẫu</a>
+        <a class="active" href="chat-lieu-quy-trinh.html">Chất liệu &amp; Quy trình</a>
+        <a href="the-gioi-son-mai.html">Thế giới sơn mài</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Tư liệu chuyên sâu</span>
+          <h1>Chất liệu, Quy trình &amp; Sản phẩm Sơn Mài</h1>
+          <p>
+            Tổng hợp kiến thức có dẫn nguồn về nhựa cây sơn ta, vật liệu vóc và cẩn khảm, cơ chế ủ ẩm - mài nước
+            đặc trưng cùng các dòng sản phẩm hoàn thiện từ đồ thờ sơn son thếp vàng đến tranh sơn mài hiện đại.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#chat-lieu">Chất liệu sơn mài</a>
+            <a class="btn btn-secondary" href="#quy-trinh">Quy trình 6 bước</a>
+            <a class="btn btn-secondary" href="#san-pham">Sản phẩm hoàn thiện</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <img src="images/patterns/son-mai/son-mai-mai-lo-lop-02.jpg" alt="Mẫu bề mặt sơn mài mài lộ lớp màu cam xanh vàng đất">
+          <div class="stats">
+            <div class="stat"><strong>9</strong><span>Nhóm chất liệu</span></div>
+            <div class="stat"><strong>6</strong><span>Công đoạn chính</span></div>
+            <div class="stat"><strong>~80%</strong><span>Độ ẩm ủ sơn</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat-lieu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>1. Các chất liệu sơn mài</h2>
+            <p class="section-desc">
+              Vẻ đẹp chiều sâu của sơn mài Việt Nam đến từ sự chồng lớp giữa nhựa sơn tự nhiên, cốt vóc cứng vững,
+              kim loại quỳ/bột và vật liệu khảm hữu cơ. Chọn nhóm bên dưới để lọc nhanh.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="Lọc nhóm chất liệu">
+          <button class="chip active" data-mat-filter="all" type="button">Tất cả (9)</button>
+          <button class="chip" data-mat-filter="nhua" type="button">Nhựa sơn</button>
+          <button class="chip" data-mat-filter="voc" type="button">Cốt vóc</button>
+          <button class="chip" data-mat-filter="can" type="button">Vật liệu cẩn</button>
+          <button class="chip" data-mat-filter="sac-to" type="button">Sắc tố màu</button>
+        </div>
+
+        <div class="card-grid" id="material-grid">
+          <article class="card" data-mat-cat="nhua">
+            <div class="card-head">
+              <span class="tag">Nhựa sơn</span>
+              <span class="mat-dot" style="background:#EDE6D6" title="Màu trắng sữa khi mới trích"></span>
+            </div>
+            <h3>Sơn sống (Sơn ta)</h3>
+            <p>Nhựa tự nhiên trích từ thân cây sơn (<em>Toxicodendron succedaneum</em>, tên cũ <em>Rhus succedanea</em>), trồng nhiều ở vùng trung du Phú Thọ. Mới trích có màu trắng sữa, chuyển sẫm khi tiếp xúc không khí.</p>
+            <div class="note">Là chất kết dính nền tảng cho toàn bộ quy trình làm vóc, phủ và mài.</div>
+          </article>
+
+          <article class="card" data-mat-cat="nhua">
+            <div class="card-head">
+              <span class="tag">Nhựa sơn</span>
+              <span class="mat-dot" style="background:#6E2A1E" title="Tông nâu đỏ cánh gián"></span>
+            </div>
+            <h3>Sơn cánh gián</h3>
+            <p>Tạo ra bằng cách đánh đều sơn sống với dụng cụ gỗ trong chậu mở. Khi chế biến đúng độ, sơn chuyển sang tông nâu đỏ trong mờ, ấm áp như cánh gián.</p>
+            <div class="note">Thường phủ lên trên vàng/bạc lá hoặc lớp màu để tạo hiệu ứng ánh sáng sâu.</div>
+          </article>
+
+          <article class="card" data-mat-cat="nhua">
+            <div class="card-head">
+              <span class="tag">Nhựa sơn</span>
+              <span class="mat-dot" style="background:#1B1713" title="Đen ấm sâu"></span>
+            </div>
+            <h3>Sơn then (Đen)</h3>
+            <p>Thu được khi đánh sơn sống bằng dụng cụ sắt hoặc trộn thêm bột sắt, gây phản ứng hóa học chuyển nhựa thành màu đen sâu, đục và có độ ấm tự nhiên.</p>
+            <div class="note">Dùng làm lớp nền tương phản mạnh cho vàng, bạc, đỏ son và vỏ trứng.</div>
+          </article>
+
+          <article class="card" data-mat-cat="voc">
+            <div class="card-head">
+              <span class="tag">Cốt vóc</span>
+              <span class="mat-dot" style="background:#5C3A28" title="Nền gỗ và đất phù sa"></span>
+            </div>
+            <h3>Vóc (Cốt nền, vải màn &amp; đất phù sa)</h3>
+            <p>Nền cứng làm bằng gỗ khô ổn định (hoặc tre ép, ván MDF trong sản xuất hiện đại), bọc kín bằng vải màn/vải sô rồi trám hỗn hợp sơn sống trộn đất phù sa (hoặc đất sét mịn, bột đá) và mùn cưa.</p>
+            <div class="note">Giúp sản phẩm chống cong vênh, nứt nẻ và mối mọt qua thời gian dài.</div>
+          </article>
+
+          <article class="card" data-mat-cat="can">
+            <div class="card-head">
+              <span class="tag">Vật liệu cẩn</span>
+              <span class="mat-dot" style="background:#C9A227" title="Vàng lá, vàng quỳ"></span>
+            </div>
+            <h3>Vàng quỳ / vàng lá &amp; bột vàng</h3>
+            <p>Vàng được dát mỏng thành lá (quỳ) hoặc nghiền thành bột mịn để thếp, rắc lên lớp sơn đang se mặt. Khi nhìn nghiêng, ánh vàng biến đổi tinh tế theo nguồn sáng.</p>
+            <div class="note">Dùng rộng rãi trong đồ thờ sơn son thếp vàng và tranh sơn mài.</div>
+          </article>
+
+          <article class="card" data-mat-cat="can">
+            <div class="card-head">
+              <span class="tag">Vật liệu cẩn</span>
+              <span class="mat-dot" style="background:#C0C0C0" title="Bạc lá, bạc quỳ"></span>
+            </div>
+            <h3>Bạc quỳ / bạc lá &amp; bột bạc</h3>
+            <p>Mang lại ánh kim lạnh thanh nhã. Trong tranh sơn mài, bạc có thể để lộ sau khi mài nước hoặc phủ lớp sơn cánh gián mỏng bên ngoài để ngả sắc vàng đồng cổ.</p>
+            <div class="note">Cho độ chuyển sắc mềm mại khi kết hợp với sơn then và xanh/đỏ trầm.</div>
+          </article>
+
+          <article class="card" data-mat-cat="can">
+            <div class="card-head">
+              <span class="tag">Vật liệu cẩn</span>
+              <span class="mat-dot" style="background:#EDE6D6" title="Trắng ngà vỏ trứng"></span>
+            </div>
+            <h3>Vỏ trứng vịt (Cẩn trứng)</h3>
+            <p>Vỏ trứng vịt được rửa sạch, cắt/đập thành mảnh nhỏ và gắn chặt lên bề mặt sơn. Sau khi phủ sơn và mài lộ, mảng trứng tạo sắc trắng ngà ấm với mạng lưới vết rạn li ti.</p>
+            <div class="note">Là chất liệu tạo sắc trắng và sáng chủ lực trong sơn mài truyền thống.</div>
+          </article>
+
+          <article class="card" data-mat-cat="can">
+            <div class="card-head">
+              <span class="tag">Vật liệu cẩn</span>
+              <span class="mat-dot" style="background:#789092" title="Ánh xà cừ ngũ sắc"></span>
+            </div>
+            <h3>Vỏ trai &amp; ốc xà cừ (Khảm trai)</h3>
+            <p>Các mảnh vỏ trai/ốc được cưa, mài mỏng và khảm cẩn theo họa tiết hoa lá, phong cảnh hoặc linh vật, tạo hiệu ứng lấp lánh ngũ sắc trên nền sơn tối bóng.</p>
+            <div class="note">Phổ biến trên cả đồ gỗ khảm, bình phong và tranh trang trí cao cấp.</div>
+          </article>
+
+          <article class="card" data-mat-cat="sac-to">
+            <div class="card-head">
+              <span class="tag">Sắc tố màu</span>
+              <span class="mat-dot" style="background:#A62B24" title="Sắc tố đỏ son pha sơn"></span>
+            </div>
+            <h3>Đỏ son &amp; sắc tố mở rộng</h3>
+            <p>Màu đỏ son truyền thống thu được từ việc pha nhóm sắc tố đỏ tự nhiên vào nhựa sơn (lưu ý: tài liệu National Gallery Singapore không khẳng định chu sa là sắc tố đỏ duy nhất). Các tông xanh lá, xanh dương, tím, cam sáng thường dùng thêm sắc tố đương đại.</p>
+            <div class="note">Màu nằm dưới nhiều lớp phủ trong mờ nên có cảm giác phát sáng từ bên trong.</div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm chất liệu</th>
+                <th>Thành phần tiêu biểu</th>
+                <th>Vai trò kỹ thuật</th>
+                <th>Đặc điểm thị giác &amp; xúc giác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nhựa sơn</strong></td>
+                <td>Sơn sống, sơn cánh gián, sơn then</td>
+                <td>Kết dính, phủ bảo vệ, tạo lớp trong mờ và nền</td>
+                <td>Cứng, bóng sâu, đen ấm, nâu trong hổ phách</td>
+              </tr>
+              <tr>
+                <td><strong>Cốt nền (vóc)</strong></td>
+                <td>Gỗ/tre/MDF, vải màn, đất phù sa, mùn cưa</td>
+                <td>Ổn định kết cấu, chống cong vênh, chịu nước</td>
+                <td>Phẳng mịn, đanh chắc, không lộ thớ gỗ</td>
+              </tr>
+              <tr>
+                <td><strong>Kim loại cẩn</strong></td>
+                <td>Vàng quỳ/bột vàng, bạc quỳ/bột bạc</td>
+                <td>Tạo điểm nhấn sáng và lớp lót ánh kim</td>
+                <td>Phản chiếu thay đổi theo góc nhìn và lớp phủ</td>
+              </tr>
+              <tr>
+                <td><strong>Chất liệu hữu cơ</strong></td>
+                <td>Vỏ trứng vịt, vỏ trai, ốc xà cừ</td>
+                <td>Tạo mảng sáng, chi tiết chạm khảm tinh xảo</td>
+                <td>Vết rạn trứng tự nhiên; ánh ngũ sắc xà cừ</td>
+              </tr>
+              <tr>
+                <td><strong>Sắc tố màu</strong></td>
+                <td>Họ sắc tố đỏ tự nhiên; sắc tố hiện đại</td>
+                <td>Tạo bảng màu đa dạng cho tranh và đồ mỹ nghệ</td>
+                <td>Chiều sâu nhiều tầng khi được mài lộ lớp</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="quy-trinh">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>2. Quy trình chế tác sơn mài truyền thống</h2>
+            <p class="section-desc">
+              Khác với kỹ thuật vẽ đặt màu lên trên bề mặt, sơn mài vận hành theo nguyên lý cộng - trừ liên tục:
+              <strong>vẽ/cẩn &rarr; phủ sơn &rarr; ủ ẩm &rarr; mài nước</strong>, thường kéo dài từ vài tuần đến nhiều tháng tùy độ phức tạp.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <div class="step-top"><span class="step-num">1</span><h3>Khai thác &amp; đánh sơn ta</h3></div>
+            <p>Nhựa cây sơn sống được thu hoạch, lọc tạp chất rồi khuấy đánh trong chậu mở để đạt đặc tính màu và độ trong mong muốn:</p>
+            <ul>
+              <li>Đánh bằng dụng cụ gỗ cho <strong>sơn cánh gián</strong> (nâu đỏ trong mờ).</li>
+              <li>Đánh bằng dụng cụ sắt hoặc pha bột sắt cho <strong>sơn then</strong> (đen sâu).</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top"><span class="step-num">2</span><h3>Làm vóc &amp; bó hom vóc</h3></div>
+            <p>Xây dựng nền móng bền vững trước khi vẽ hoặc khảm:</p>
+            <ul>
+              <li><strong>Gắn, chít:</strong> trám kín khe nứt bằng sơn sống trộn mùn cưa/bột đá.</li>
+              <li><strong>Đánh vải:</strong> bọc lớp vải màn (vải sô) tẩm sơn sống lên toàn cốt nền.</li>
+              <li><strong>Hom &amp; lót:</strong> phết nhiều lớp sơn trộn đất phù sa/đất sét mịn, mài phẳng từng lớp cho đến khi đanh mịn.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top"><span class="step-num">3</span><h3>Vẽ, cẩn chất liệu &amp; phủ lớp</h3></div>
+            <p>Tạo hình theo lối chồng lớp âm - dương (hình ảnh và chất liệu nằm chìm trong sơn):</p>
+            <ul>
+              <li>Gắn vỏ trứng, khảm trai, thếp vàng/bạc hoặc vẽ mảng màu.</li>
+              <li>Phủ chồng lớp sơn màu hoặc sơn cánh gián trong mờ lên phía trên để bảo vệ và hòa sắc.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top"><span class="step-num">4</span><h3>Ủ sơn trong tủ ẩm</h3></div>
+            <p>Sau mỗi lớp phủ, tác phẩm được đưa vào buồng/tủ kín gió có kiểm soát độ ẩm và nhiệt độ để sơn đông cứng đều.</p>
+            <ul>
+              <li>Sơn khô chậm từ trong ra ngoài nhờ độ ẩm phù hợp.</li>
+              <li>Thiếu ẩm dễ khiến sơn không khô hoặc nhăn mặt bề mặt.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top"><span class="step-num">5</span><h3>Mài nước lộ lớp (Mài)</h3></div>
+            <p>Dùng đá mài, than xoan hoặc giấy nhám mịn kết hợp nước để bào phẳng và "khai quật" các tầng màu bị che phủ.</p>
+            <ul>
+              <li>Kiểm soát lực tay để lộ vỏ trứng, ánh vàng/bạc và hiệu ứng loang tự nhiên mà không mài phạm cốt.</li>
+              <li>Chu kỳ phủ - ủ - mài thường lặp lại qua nhiều tầng.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top"><span class="step-num">6</span><h3>Đánh bóng hoàn thiện</h3></div>
+            <p>Sau lần mài cuối cùng đạt độ phẳng mịn như gương, bề mặt được đánh bóng thủ công để đánh thức chiều sâu màu sắc.</p>
+            <ul>
+              <li>Xoa đều tay bằng vật liệu mịn truyền thống (than xoan giã nhỏ, tro mịn hoặc bột đánh bóng).</li>
+              <li>Tạo độ bóng sâu dịu, tự nhiên và bền vững theo thời gian.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Vì sao sơn ta không khô bằng phơi nắng?</strong>
+          <p>
+            Theo tài liệu bảo tàng (<em>National Gallery Singapore</em>), nhựa <em>sơn ta</em> không khô nhờ bay hơi nước hay dung môi như sơn công nghiệp mà đông cứng thông qua phản ứng <strong>oxy hóa - polyme hóa</strong> do enzyme <em>laccase</em> xúc tác. Phản ứng này cần <strong>độ ẩm tương đối cao (khoảng 80%)</strong>; nếu gặp không khí quá khô, mặt ngoài se cứng trước còn lớp bên dưới vẫn mềm, dễ làm hỏng cấu trúc bề mặt.
+          </p>
+        </div>
+
+        <div class="sample-strip">
+          <figure class="sample-fig">
+            <img src="images/patterns/son-mai/son-mai-mai-lo-lop-01.jpg" alt="Bề mặt sơn mài mài lộ lớp tông đỏ tím">
+            <figcaption>Minh họa lộ lớp: đỏ, cam, tím xen kẽ sau khi mài nước.</figcaption>
+          </figure>
+          <figure class="sample-fig">
+            <img src="images/patterns/son-mai/son-mai-mai-lo-lop-16.jpg" alt="Bề mặt sơn mài mài lộ lớp tông cam hồng xanh">
+            <figcaption>Tương phản nhiều tầng màu phủ và bào phẳng.</figcaption>
+          </figure>
+          <figure class="sample-fig">
+            <img src="images/patterns/son-mai/son-mai-mai-lo-lop-36.jpg" alt="Bề mặt sơn mài có ánh kim vàng lấp ló">
+            <figcaption>Chi tiết ánh kim vàng lộ dưới lớp sơn đỏ tím.</figcaption>
+          </figure>
+          <figure class="sample-fig">
+            <img src="images/patterns/son-mai/son-mai-mai-lo-lop-51.jpg" alt="Bề mặt sơn mài ánh kim đỏ trầm">
+            <figcaption>Hiệu ứng loang và ánh kim trên sản phẩm hoàn thiện.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="san-pham">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>3. Sản phẩm hoàn thiện &amp; Làng nghề tiêu biểu</h2>
+            <p class="section-desc">
+              Từ không gian tín ngưỡng đình chùa đến đồ gia dụng xuất khẩu và hội họa hàn lâm thế kỷ 20,
+              kỹ thuật sơn mài Việt Nam kết tinh thành bốn nhóm sản phẩm chính.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-head"><span class="tag">Truyền thống</span></div>
+            <h3>Đồ thờ &amp; kiến trúc sơn son thếp vàng</h3>
+            <p>Hoành phi, câu đối, án gian, long ngai, bài vị, bao lam, kiệu rước và tượng Phật tại đình, chùa, miếu mạo. Nổi bật với bộ ba sắc độ nền tảng: sơn then (đen), sơn son (đỏ) và vàng quỳ thếp.</p>
+            <div class="note">Tiền thân lịch sử của nghề sơn mài Việt Nam.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><span class="tag">Thủ công mỹ nghệ</span></div>
+            <h3>Đồ gia dụng &amp; quà tặng trang trí</h3>
+            <p>Bát, đĩa, khay, hộp trà, bình hoa, cốc trang trí, đồ lưu niệm kết hợp cốt gỗ/tre với vỏ trứng, xà cừ và bảng màu đương đại. Phục vụ cả sử dụng hằng ngày lẫn xuất khẩu.</p>
+            <div class="note">Đa dạng bề mặt: bóng gương, mờ satin hoặc mài lộ lớp đa sắc.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><span class="tag">Nội thất</span></div>
+            <h3>Bình phong &amp; đồ gỗ nghệ thuật</h3>
+            <p>Bình phong ghép tấm, tủ chè, mặt bàn, tranh ốp tường làm điểm nhấn không gian. Phối hợp hài hòa giữa bề mặt sơn bóng sâu với gỗ tự nhiên, đá và đồng thau.</p>
+            <div class="note">Ưu tiên tiết chế làm điểm nhấn thay vì phủ kín mọi bề mặt.</div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><span class="tag">Mỹ thuật</span></div>
+            <h3>Tranh sơn mài hiện đại</h3>
+            <p>Phát triển từ thập niên 1930 nhờ sự giao thoa giữa các họa sĩ Trường Mỹ thuật Đông Dương (như Nguyễn Gia Trí, Tô Ngọc Vân, Trần Văn Cẩn, Phạm Hậu...) và nghệ nhân làng nghề, nâng kỹ thuật mài nước thành ngôn ngữ hội họa độc lập.</p>
+            <div class="note">Hiện diện trong bộ sưu tập bảo tàng mỹ thuật trong và ngoài nước.</div>
+          </article>
+        </div>
+
+        <div class="village-grid">
+          <article class="card">
+            <div class="card-head"><span class="tag">Miền Bắc</span></div>
+            <h3>Làng sơn mài Hạ Thái (Hà Nội)</h3>
+            <p>Thuộc xã Duyên Thái, huyện Thường Tín, Hà Nội (xưa là làng Cự Trình), có lịch sử trên 300 năm bắt nguồn từ nghề sơn quang dầu và sơn son thếp vàng. Bên cạnh đồ thờ truyền thống, Hạ Thái nổi tiếng với tranh phong cảnh, bát đĩa, khay hộp kết hợp vỏ trứng, ốc và màu sơn hiện đại phục vụ xuất khẩu.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><span class="tag">Miền Nam</span></div>
+            <h3>Làng sơn mài Tương Bình Hiệp (Bình Dương)</h3>
+            <p>Tọa lạc tại phường Tương Bình Hiệp, TP. Thủ Dầu Một, được xem là trung tâm sơn mài mỹ thuật tiêu biểu của Nam Bộ với lịch sử trên dưới 200 - 300 năm. Khởi đầu từ đồ thờ cúng (hoành phi, bao lam, tượng thờ), nơi đây phát triển mạnh dòng bình phong, tủ chè, tranh sơn mài và đồ mỹ nghệ cao cấp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nguon">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nguồn tham khảo &amp; giới hạn dữ liệu</h2>
+            <p class="section-desc">
+              Công thức pha chế, số lớp phủ và thời gian ủ có thể khác nhau theo từng xưởng, địa phương và thời tiết.
+            </p>
+          </div>
+        </div>
+        <ul class="source-list">
+          <li>
+            <strong>National Gallery Singapore (Phoebe Scott, 2019):</strong>
+            <a href="https://www.nationalgallery.sg/sg/en/learn-about-art/magazine/vietnamese-lacquer-painting-between-materiality-and-history.html" target="_blank" rel="noopener">Vietnamese Lacquer Painting: Between Materiality and History</a>
+            - tư liệu về sơn ta (Phú Thọ), sơn cánh gián, sơn then, cốt vóc, cơ chế oxy hóa độ ẩm ~80% (enzyme laccase), mài nước, vàng/bạc/vỏ trứng/xà cừ và sắc tố hiện đại.
+          </li>
+          <li>
+            <strong>UNESCO ICHCAP (Pham Cao Quy, 2017):</strong>
+            <a href="https://ichcourier.unesco-ichcap.org/board.es?act=view&amp;b_list=12&amp;bid=A102&amp;list_no=304&amp;mid=a10101000000" target="_blank" rel="noopener">Traditional Lacquerware Villages of Vietnam</a>
+            - bối cảnh thực hành vật liệu và làng nghề sơn mài Việt Nam.
+          </li>
+          <li>
+            <strong>Cơ quan di sản &amp; báo chí Việt Nam (đối chiếu bối cảnh):</strong>
+            Cục Di sản văn hóa - Bộ VHTTDL (<code>dsvh.gov.vn</code>), Bộ Công Thương (<code>moit.gov.vn</code>), Đài Tiếng nói Việt Nam (<code>vov.gov.vn</code>) - thông tin về sơn son thếp vàng cổ truyền, tranh sơn mài thập niên 1930, làng nghề Hạ Thái và Tương Bình Hiệp.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>Lacquer 2026</footer>
+
+  <script>
+    const chips = document.querySelectorAll("[data-mat-filter]");
+    const cards = document.querySelectorAll("#material-grid [data-mat-cat]");
+    chips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const filter = chip.dataset.matFilter;
+        cards.forEach(card => {
+          card.style.display = (filter === "all" || card.dataset.matCat === filter) ? "flex" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

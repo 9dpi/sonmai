@@ -34,7 +34,7 @@ material or motif does not verify its exact HEX value. See
 | # | Group | File |
 |---|---|---|
 | 1 | Dong Ho folk paintings | [dong-ho](groups/dong-ho.md) |
-| 2 | Lacquerware (son mai) | [son-mai](groups/son-mai.md) |
+| 2 | Lacquerware (son mai) | [son-mai](groups/son-mai/_index.md) |
 | 3 | Ceramics: Bat Trang and other Vietnamese lines | [gom](groups/gom.md) |
 | 4 | Silk and ao dai | [lua-ao-dai](groups/lua-ao-dai.md) |
 | 5 | Traditional motifs | [hoa-tiet](groups/hoa-tiet.md) |
@@ -84,6 +84,15 @@ for the other formats.
   including a gallery of every pattern asset.
 - `assets/` holds the hero banner, one palette card per group and a
   labeled swatch sheet of all colors, `assets/swatches.svg`.
+- `groups/son-mai/` contains the in-depth Vietnamese lacquerware section
+  split into `_index.md`, `mau-son.md`, `ky-thuat-can.md`, `quy-trinh.md`,
+  `lang-nghe.md`, `nghe-nhan.md`, and `hoatiet.md`.
+- `images/` holds structured image directories (`patterns/`, `swatches/`,
+  `hero/`), naming rules in each subfolder `README.md`, and source/license
+  tracking in `images/CREDITS.md`.
+- `templates/` holds reusable article and image-embedding templates
+  (`bai-viet.md`, `nhung-anh.md`).
+- `TODO.md` lists follow-up research topics for the lacquerware guide.
 - `docs/USAGE.md` explains the formats and the labeling rule for
   approximate hex values.
 
@@ -123,7 +132,10 @@ Every push and pull request runs both validators in GitHub Actions
 
 Run both locally before opening a pull request.
 
-## License
+## License and attribution
 
-MIT for the documentation and tokens. The cultural heritage itself belongs to
-its tradition and communities.
+MIT for the documentation and tokens (see [LICENSE](LICENSE)). This project is
+structured from the template repository
+[daichunghy/vietnamese-traditional-colors-patterns](https://github.com/daichunghy/vietnamese-traditional-colors-patterns)
+by Chung Hy Dai (MIT License). The cultural heritage itself belongs to its
+tradition and communities.

@@ -217,8 +217,8 @@ def main():
             legacy_hex = set(value.upper() for value in legacy[slug].values())
             if legacy_hex != hexset:
                 errors.append(f"{slug}: hex set differs from legacy tokens.json ({sorted(legacy_hex ^ hexset)})")
-        if not os.path.exists(os.path.join(ROOT, "groups", slug + ".md")):
-            errors.append(f"{slug}: missing groups/{slug}.md")
+        if not os.path.exists(os.path.join(ROOT, "groups", slug + ".md")) and not os.path.exists(os.path.join(ROOT, "groups", slug, "_index.md")):
+            errors.append(f"{slug}: missing groups/{slug}.md or groups/{slug}/_index.md")
     if total != idx.get("total_colors"):
         errors.append(f"manifest total_colors {idx.get('total_colors')} != counted {total}")
     gpl_path = os.path.join(ROOT, "tokens", "vietnam-traditional.gpl")
