@@ -1,0 +1,23 @@
+At line:1 char:473
++ ... ]::Replace($text, '(:GetRelativePath($dir,$target) -replace '\\','/'; ...
++                                                                  ~
+Missing ')' in method call.
+At line:1 char:473
++ ... ) -replace '\\','/'; $new=$alt+$rel+$close; if($rel -ne $p){ Write-Ho ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token '\\','/'; $new=$alt+$rel+$close; if($rel -ne $p){ Write-Host ('' in expression or statement.
+At line:1 char:678
++ ...  (/["\s]+) (")', { param($m) $pre=$m.Groups[1].Value; $p=$m.Groups[2] ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The string is missing the terminator: ".
+At line:1 char:1011
++ ... $f.Name + ': ' + $p + ' - + $rel); $script:total++ }; return $new });
++                                                                          ~
+Missing closing ')' in expression.
+At line:1 char:295
++ ... es.Count + ' file .md'); $total = 0; foreach ($f in $files) {   $text ...
++                                                                 ~
+Missing closing '}' in statement block or type definition.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall
+ 
