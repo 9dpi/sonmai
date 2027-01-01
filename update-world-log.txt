@@ -1,0 +1,10 @@
+=== BAT DAU CAP NHAT THE GIOI SON MAI: 01-Jan-27 16:09:49.06 === 
+[1/4] Dung Python: python 
+[2/4] Dang chay scripts\update_world_lacquer.py... 
+UPDATED: total=79 new=0 fetched_now=79 week=2026-W53
+REGIONS: {"Việt Nam": 1, "Nhật Bản": 27, "Trung Quốc": 24, "Hàn Quốc": 10, "Đông Nam Á": 13, "Châu Âu & khác": 4}
+SOURCES: {"Victoria and Albert Museum": 35, "Cleveland Museum of Art": 44}
+[3/4] Dang chay validator... 
+entries checked: 5
+ALL CHECKS PASSED
+[4/4] Dang commit va push... 
