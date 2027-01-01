@@ -1,0 +1,4 @@
+=== Bat dau: 01-Jan-27 15:45:23.70 === 
+Thu muc: D:\Projects\Lacquer 
+ECHO is off.
+[1/3] Dang backup... 
