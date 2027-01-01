@@ -15,3 +15,12 @@ groups checked: 5; colors checked: 69
 DTCG TOKEN LAYER OK
 ECHO is off.
 [5/5] Commit va push... 
+warning: in the working copy of 'push-log.txt', LF will be replaced by CRLF the next time Git touches it
+[main 957b12a] fix: them file placeholder va sua loi validator
+ 3 files changed, 142 insertions(+)
+ create mode 100644 fix-all-log.txt
+ create mode 100644 fix-all.bat
+To https://github.com/9dpi/sonmai.git
+   ca80056..957b12a  main -> main
+ECHO is off.
+=== XONG === 

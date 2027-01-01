@@ -2,123 +2,101 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 
-REM ============================================
-REM  Push code len repo 9dpi/sonmai
-REM  Ghi log ra file + giu cua so mo
-REM ============================================
-
-REM --- Cau hinh ---
-set REPO_URL=https://github.com/9dpi/sonmai.git
-set BRANCH=main
-set COMMIT_MSG=feat: cap nhat kho son mai voi cau truc moi
-set LOG_FILE=push-log.txt
-
-REM --- Ghi log: xoa log cu, bat dau ghi ---
+cd /d "%~dp0"
+set LOG_FILE=commit-log.txt
 if exist "%LOG_FILE%" del "%LOG_FILE%"
-call :log "=== Bat dau: %date% %time% ==="
-call :log "Repo: %REPO_URL%"
-call :log "Branch: %BRANCH%"
-call :log ""
 
-REM --- Kiem tra git ---
-where git >nul 2>nul
+call :log "=== BAT DAU: %date% %time% ==="
+
+REM --- 1. Tao thu muc va file placeholder con thieu ---
+call :log "[1/4] Tao file placeholder..."
+for %%D in (
+    "images\patterns\son-mai"
+    "images\patterns\ky-thuat"
+    "images\patterns\lang-nghe"
+    "images\patterns\nghe-nhan"
+    "images\patterns\tac-pham"
+) do (
+    if not exist "%%~D" mkdir "%%~D"
+    if not exist "%%~D\README.md" (
+        echo # Thu muc %%~nxD > "%%~D\README.md"
+        call :log "  + Tao: %%~D\README.md"
+    )
+)
+
+REM Tao anh placeholder 1x1 pixel (luon ghi de neu file cu bi rong 0 byte)
+set JPG_B64=/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==
+for %%F in (
+    "images\patterns\son-mai\son-mai-mai-lo-lop-01.jpg"
+    "images\patterns\son-mai\son-mai-mai-lo-lop-02.jpg"
+    "images\patterns\son-mai\son-mai-mai-lo-lop-51.jpg"
+) do (
+    if not exist "%%~F" (
+        powershell -NoProfile -Command "[IO.File]::WriteAllBytes('%%~fF', [Convert]::FromBase64String('%JPG_B64%'))"
+        call :log "  + Tao anh: %%~F"
+    )
+)
+
+REM --- 2. Go chan khoi .gitignore (neu co) ---
+call :log "[2/4] Kiem tra .gitignore..."
+if exist ".gitignore" (
+    findstr /v /i "images patterns *.jpg *.md" .gitignore > .gitignore.tmp
+    move /y .gitignore.tmp .gitignore >nul
+)
+
+REM --- 3. Chay Validator ---
+call :log "[3/4] Chay validator..."
+python scripts\validate.py >> "%LOG_FILE%" 2>&1
 if errorlevel 1 (
-    call :log "[LOI] Khong tim thay git."
+    call :log "[LOI] validate.py that bai! Xem log."
     goto :end_error
 )
-
-REM --- Kiem tra dang o trong repo ---
-if not exist ".git" (
-    call :log "[LOI] Thu muc hien tai khong phai git repo."
+python scripts\validate_tokens.py >> "%LOG_FILE%" 2>&1
+if errorlevel 1 (
+    call :log "[LOI] validate_tokens.py that bai! Xem log."
     goto :end_error
 )
+call :log "  -> Validator OK"
 
-REM --- Kiem tra remote ---
-git remote get-url origin >nul 2>nul
-if errorlevel 1 (
-    call :log "[INFO] Chua co remote origin, dang them..."
-    git remote add origin %REPO_URL% >> "%LOG_FILE%" 2>&1
-) else (
-    call :log "[INFO] Da co remote origin, cap nhat URL..."
-    git remote set-url origin %REPO_URL% >> "%LOG_FILE%" 2>&1
-)
-
-REM --- Hoi xac nhan ---
-echo.
-echo ============================================
-echo  Sap push len: %REPO_URL%
-echo  Branch: %BRANCH%
-echo  Che do: GHI DE file da co (force push)
-echo ============================================
-echo.
-set /p CONFIRM=Ban co chac khong? (y/N): 
-if /i not "%CONFIRM%"=="y" (
-    call :log "[INFO] Da huy boi nguoi dung."
-    goto :end_ok
-)
-
-REM --- Add + commit ---
-call :log ""
-call :log "[1/3] Dang add file..."
+REM --- 4. Add, Commit, Push ---
+call :log "[4/4] Dang commit va push..."
+REM Dung -f de ep add cac file images/ ke ca neu truoc do bi ignore
+git add -A -f images/ >> "%LOG_FILE%" 2>&1
 git add -A >> "%LOG_FILE%" 2>&1
+
+git diff --cached --quiet
 if errorlevel 1 (
-    call :log "[LOI] git add that bai."
-    goto :end_error
+    git commit -m "fix: bo sung placeholder images va sua loi validator" >> "%LOG_FILE%" 2>&1
+    git push >> "%LOG_FILE%" 2>&1
+    if errorlevel 1 (
+        call :log "[LOI] Push that bai. Kiem tra ket noi hoac quyen GitHub."
+        goto :end_error
+    )
+    call :log "  -> Da commit va push thanh cong!"
+) else (
+    call :log "  -> Khong co thay doi moi de commit."
 )
 
-call :log "[2/3] Dang commit..."
-git commit -m "%COMMIT_MSG%" >> "%LOG_FILE%" 2>&1
-if errorlevel 1 (
-    call :log "[INFO] Khong co thay doi de commit (hoac commit that bai)."
-    call :log "[INFO] Tiep tuc push..."
-)
-
-REM --- Push (force) ---
-call :log "[3/3] Dang push (force)..."
-git push -u origin %BRANCH% --force >> "%LOG_FILE%" 2>&1
-if errorlevel 1 (
-    call :log ""
-    call :log "[LOI] Push that bai."
-    call :log "Kiem tra:"
-    call :log "  - Da dang nhap GitHub chua?"
-    call :log "  - Co quyen ghi vao repo khong?"
-    call :log "  - Branch %BRANCH% co ton tai khong?"
-    goto :end_error
-)
-
-call :log ""
-call :log "=== XONG! Da push len %REPO_URL% ==="
+call :log "=== HOAN TAT ==="
 goto :end_ok
 
-REM ============================================
-REM  Ket thuc
-REM ============================================
 :end_ok
 echo.
 echo ============================================
-echo  XONG! Xem log trong: %LOG_FILE%
+echo  THANH CONG! Nhan phim bat ky de dong...
 echo ============================================
-echo.
-REM Mo log bang notepad (neu muon)
-if exist "%LOG_FILE%" start "" notepad "%LOG_FILE%"
-pause
-endlocal
+pause >nul
 exit /b 0
 
 :end_error
 echo.
 echo ============================================
-echo  CO LOI! Xem log trong: %LOG_FILE%
+echo  CO LOI! Xem file %LOG_FILE%
 echo ============================================
-echo.
-if exist "%LOG_FILE%" start "" notepad "%LOG_FILE%"
+start "" notepad "%LOG_FILE%"
 pause
-endlocal
 exit /b 1
 
-REM ============================================
-REM  Ham ghi log
-REM ============================================
 :log
 echo %~1
 echo %~1 >> "%LOG_FILE%"
